@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>David & Selene ❤️ — Feliz Cumpleaños</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fbe9ee;
+      --bg-pink-soft: #fdf2f5;
+      --card-white: #ffffff;
+      --rose-accent: #c9647c;
+      --rose-dark: #8f3b52;
+      --text-dark: #3b232a;
+      --text-muted: #6e4a54;
+      --shadow-soft: 0 12px 28px rgba(143, 59, 82, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, #fdf0f4 0%, #fbe9ee 55%, #f8dfe7 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Corazones sutiles flotantes */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -26px;
+      color: rgba(201, 100, 124, 0.18);
+      animation: riseHeart linear infinite;
+      user-select: none;
+    }
+
+    .burst-heart {
+      position: fixed;
+      bottom: -20px;
+      pointer-events: none;
+      z-index: 150;
+      animation: riseBurst 2.8s ease-out forwards;
+    }
+
+    @keyframes riseHeart {
+      0% { transform: translateY(0) scale(0.9) rotate(0deg); opacity: 0; }
+      18% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-108vh) scale(1.12) rotate(18deg); opacity: 0; }
+    }
+
+    @keyframes riseBurst {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-95vh) scale(1.35); opacity: 0; }
+    }
+
+    /* Pantalla inicial para activar audio */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #fdf0f4 0%, #fbe9ee 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #intro-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-box {
+      background: var(--card-white);
+      border-radius: 26px;
+      padding: 36px 26px;
+      max-width: 390px;
+      width: 100%;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .intro-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.35rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin-bottom: 10px;
+    }
+
+    .intro-box p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #d87b92, #b85670);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(184, 86, 112, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-main:active {
+      transform: scale(0.97);
+    }
+
+    /* Contenedor vertical */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 450px;
+      margin: 0 auto;
+      padding: 30px 16px 116px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .top-header {
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .top-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.85rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+    }
+
+    /* Tarjetas de imagen */
+    .photo-card {
+      background: var(--card-white);
+      padding: 12px 12px 16px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      background-color: #f6dbe3;
+    }
+
+    /* Contador */
+    .counter-card {
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .counter-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .counter-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.72rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .counter-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sobre de carta */
+    .envelope-card {
+      background: var(--bg-pink-soft);
+      border: 1px solid #f2ced9;
+      border-radius: 24px;
+      padding: 30px 20px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .envelope-label {
+      font-size: 0.7rem;
+      letter-spacing: 2.3px;
+      text-transform: uppercase;
+      color: var(--rose-accent);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .seal-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e791a6, #be5a74);
+      border: none;
+      color: #5a1f30;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(190, 90, 116, 0.28);
+      transition: transform 0.25s ease;
+    }
+
+    .seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .action-outline-btn {
+      background: #fff;
+      border: 1px solid #e5b3c1;
+      color: var(--rose-dark);
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .action-outline-btn:active {
+      transform: scale(0.98);
+      background: #fff6f9;
+    }
+
+    .collapsible-panel {
+      display: none;
+      margin-top: 22px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: left;
+      border: 1px solid #f2cfd9;
+      animation: revealSection 0.35s ease;
+    }
+
+    .collapsible-panel.visible {
+      display: block;
+    }
+
+    @keyframes revealSection {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-body-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.34rem;
+      line-height: 1.56;
+      color: var(--text-dark);
+      white-space: pre-line;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .letter-sign .con-amor {
+      font-size: 0.68rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .letter-sign .david-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--rose-dark);
+    }
+
+    /* Lo que más amo de Selene */
+    .love-card {
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .love-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .love-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      line-height: 1.58;
+      color: var(--text-dark);
+      text-align: left;
+    }
+
+    /* Nuestra lista */
+    .wishlist-card {
+      background: #faecef;
+      border-radius: 24px;
+      padding: 30px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #f4d7df;
+      text-align: left;
+    }
+
+    .wishlist-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--rose-accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .wishlist-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.35rem;
+      font-weight: 500;
+      color: var(--rose-dark);
+      margin-bottom: 22px;
+    }
+
+    .wishlist-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .wishlist-items li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .sparkle-icon {
+      color: var(--rose-accent);
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    /* Sección desplegable de Playlist */
+    .playlist-card {
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .playlist-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .song-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .song-link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-pink-soft);
+      border: 1px solid #f2cfd9;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .song-meta {
+      min-width: 0;
+    }
+
+    .song-meta strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+
+    .song-meta span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-link-item a {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--rose-dark);
+      background: #fff;
+      border: 1px solid #e5b3c1;
+      padding: 8px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Vales de amor */
+    .coupons-card {
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 26px 18px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .coupon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fdf4f7;
+      border: 1px solid #f5dbe3;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-top: 10px;
+      text-align: left;
+      gap: 10px;
+    }
+
+    .coupon-meta small {
+      font-size: 0.64rem;
+      letter-spacing: 1.6px;
+      color: var(--rose-accent);
+      font-weight: 700;
+      display: block;
+    }
+
+    .coupon-meta strong {
+      font-size: 0.86rem;
+      color: var(--text-dark);
+    }
+
+    .redeem-btn {
+      background: linear-gradient(135deg, #e28b9f, #c7627b);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .redeem-btn.done {
+      background: #5ca873;
+    }
+
+    /* Pregunta final y cierre */
+    .question-card {
+      padding: 18px 10px;
+      text-align: center;
+    }
+
+    .question-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 2.3px;
+      color: var(--rose-accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .question-heart {
+      color: var(--rose-accent);
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.92rem;
+      line-height: 1.3;
+      color: var(--rose-dark);
+      margin-bottom: 22px;
+    }
+
+    .choice-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      min-height: 52px;
+    }
+
+    .btn-yes {
+      background: radial-gradient(circle at top, #e2879d, #be5872);
+      color: #fff;
+      border: none;
+      padding: 12px 36px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(190, 88, 114, 0.28);
+    }
+
+    .btn-no {
+      background: #f5d6de;
+      color: var(--rose-dark);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .closing-card {
+      text-align: center;
+      padding: 16px 12px;
+    }
+
+    .closing-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.15rem;
+      line-height: 1.25;
+      color: var(--rose-dark);
+      margin-bottom: 18px;
+    }
+
+    /* Reproductor inferior */
+    .music-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 422px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid #ecc2ce;
+      border-radius: 20px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 26px rgba(143, 59, 82, 0.16);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .music-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose-dark);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .music-titles {
+      overflow: hidden;
+    }
+
+    .music-titles strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-titles span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .music-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      background: var(--bg-pink-soft);
+      border: 1px solid #f2cfd9;
+      padding: 5px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-layer" id="hearts-layer"></div>
+
+  <!-- Pantalla de entrada para activar audio -->
+  <div id="intro-screen">
+    <div class="intro-box">
+      <h2>Para ti Papita</h2>
+      <p>Feliz cumpleaños mi amor</p>
+      <button class="btn-main" onclick="enterGift()">Entra para ver tu regalo</button>
+    </div>
+  </div>
+
+  <!-- Audio local home.mp3 en la misma carpeta -->
+  <audio id="bg-music" src="home.mp3" loop preload="auto"></audio>
+
+  <main class="page-wrapper">
+    <!-- Encabezado -->
+    <header class="top-header">
+      <h1>David &amp; Selene</h1>
+    </header>
+
+    <!-- img1 -->
+    <div class="photo-card">
+      <img src="img1.webp" alt="img1">
+    </div>
+
+    <!-- Contador en vivo desde el 1 de septiembre -->
+    <section class="counter-card">
+      <h2 class="counter-heading">Juntos desde hace</h2>
+      <div class="counter-main" id="months-days-text">0 meses y 0 días</div>
+      <div class="counter-sub" id="hms-text">00h 00m 00s</div>
+    </section>
+
+    <!-- img2 -->
+    <div class="photo-card">
+      <img src="img2.jpg" alt="img2">
+    </div>
+
+    <!-- Carta interactiva -->
+    <section class="envelope-card">
+      <div class="envelope-label">MENSAJE PRIVADO</div>
+      <button class="seal-btn" onclick="toggleLetter()" aria-label="Sello de carta">❤</button>
+      <br>
+      <button class="action-outline-btn" id="open-letter-btn" onclick="toggleLetter()">ABRIR CARTA</button>
+
+      <div class="collapsible-panel" id="letter-panel">
+        <div class="letter-body-text">Holuu mi Nenaaaaaaa, feliz cumpleaños bebé hermosa preciosa de mi corazón, amor felicidades mi bebé, hoy cumple años la princesa mas hermosa que ah existido jamas, quiero que sepas que te amo muchisisisisimo mas que nada mi bebé hermosa de mi corazón, agradezco a Dios permitirme tener la oportunidad de estar contigo el dia de hoy, se que hoy es a distancia peronse que con el tiempo podre estar contigo en persona mi bebé hermosa de mi corazón, espero que cumplas muchisisisimos mas mi bebé linda y que apartir de este cumpleaños poder tener la oportunidad de acompañarte en todos los que sigan, te amo mi chiquita linda, eres mi bebé chiflada y siempre pero siempre lo seras bebé linda, felices 21 años mi bebé, te agradezco que me dejes formar parte de tu vida y prometo dedicarte todos los años, meses, dias, minutos y segundos de la mia, el mensaje mas largo te lo mande al chat pero no puedo no hablar de lo mucho que te adoro y me hace feliz estar a tu lado, te amo mas que nada, y prometo que el proximo año tu regalo tendra fotos de nosotros, y sobre todo a mi felicitandote y dandote besos en persona, te amo mi bebecita bebelin, lo eres y seras todo para mi toda la vida corazón 💘🦄</div>
+        <div class="letter-sign">
+          <span class="con-amor">CON AMOR</span>
+          <span class="david-name">David</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- img3 -->
+    <div class="photo-card">
+      <img src="img3.png" alt="img3">
+    </div>
+
+    <!-- Lo que más amo de Selene -->
+    <section class="love-card">
+      <h2 class="love-title">Lo que más amo de Selene</h2>
+      <p class="love-text">
+        Lo que mas amo de ti es como eres tan unica y fiel a ti, amo como te chiflas cuando estamos solos, como negabas ser mi chifladita y ahora hasta me lo cantas, eres mi todo, amo tu risa, tus chistes, me encanta que seas una bebé berrinchuda, que me hagas bromas o te burles peeo que me hagas pancho si te lo regreso, amo tu voz, escucharla mientras hablamos, jugamos o hacemos lo que sea me parece una de las cosas mas hermosas de mi vida, amo tus ojos, tienes una mirada que me congela y hace que mi corazón se acelere, amo tu sonrisa, y mas cuando es para mi, tu boca y tus labios que neta hacen que me vuelva loco, soy afortunado por tenerlos para mi, amor mucho tus lunares, son preciosos asi como tu tengo tantas ganas de besar cada uno hasta el cansancio, amo como se achinan tus ojos cuando ries, amo como te pones nerviosa aveces cuando hablamos, como de vez en cuando no sabes que responder por andar de chiflada, amo que seamos confidentes y mejores amigos, amo que seamos raros sin miedo ser juzgados, sentirme parte de algo y sentir que pertenezco a ti completamente, amo tanto nuestra relación y como evoluciona cada dia de maneras mas y mas hermosas, amo que cada dia que pase me demuestras tu amor de maneras mas y mas preciosas, y amo la manera en que cada dia te imprengas mas en mi alma, en mi corazón y haces que dia con dia, te ame mas y mas, y se que asi sera cada dia y que cada dia me enamorare mas y mas de cada detalle de ti mi Pitayita
+      </p>
+    </section>
+
+    <!-- img4 y img5 debajo de "Lo que más amo de Selene" -->
+    <div class="photo-card">
+      <img src="img4.webp" alt="img4">
+    </div>
+
+    <div class="photo-card">
+      <img src="img5.jpg" alt="img5">
+    </div>
+
+    <!-- Sección: Nuestra lista -->
+    <section class="wishlist-card">
+      <div class="wishlist-kicker">COSAS QUE QUIERO HACER CONTIGO</div>
+      <h2 class="wishlist-heading">Nuestra lista</h2>
+      <ul class="wishlist-items">
+        <li><span class="sparkle-icon">✦</span><span>Viajar a montañas y cerros</span></li>
+        <li><span class="sparkle-icon">✦</span><span>Ver amaneceres juntos</span></li>
+        <li><span class="sparkle-icon">✦</span><span>Hacer pijamadas</span></li>
+        <li><span class="sparkle-icon">✦</span><span>Ver todas las peliculas de amor que hemos hablado</span></li>
+        <li><span class="sparkle-icon">✦</span><span>Bailar sin que nada mas que tu y yo importe</span></li>
+        <li><span class="sparkle-icon">✦</span><span>Casarnos en una boda tal y como sueñes</span></li>
+        <li><span class="sparkle-icon">✦</span><span>Tener a nuestros bodoques hermosos</span></li>
+        <li><span class="sparkle-icon">✦</span><span>Salir a comer y pasear juntos de la mano</span></li>
+      </ul>
+    </section>
+
+    <!-- Sección desplegable: Playlist -->
+    <section class="playlist-card" id="playlist-card">
+      <h2 class="love-title" style="margin-bottom: 8px;">Playlist</h2>
+      <p class="playlist-subtitle">
+        Canciones que nos han acompañado en este tiempo. Toca para desplegar los enlaces.
+      </p>
+      <button class="action-outline-btn" id="toggle-playlist-btn" onclick="togglePlaylist()">VER PLAYLIST</button>
+
+      <div class="collapsible-panel" id="playlist-panel">
+        <ul class="song-links-list" id="song-links-list">
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Home – Edward Sharpe and the Magnetic Zeros</strong>
+              <span>Home ❤️ - Edward Sharpe &amp; The Magnetic Zeros / Traducida al español</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=q3QF4RxSZOI" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Innerbloom – RÜFÜS DU SOL</strong>
+              <span>RÜFÜS DU SOL - Innerbloom (Traducida al Español - Versión Completa)</span>
+            </div>
+            <a href="https://youtu.be/dinp9a61U6E?si=109NVqxkli1n8LeK" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Runaway – Galantis</strong>
+              <span>Galantis - Runaway (U &amp; I) (Subtitulada Español)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=n3jZWCmcmAI" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Lost With You – Patrick Watson</strong>
+              <span>lost with you - patrick watson (sub. español)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=Ua4JQfMJjTk" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Heroes – David Bowie</strong>
+              <span>Heroes - David Bowie (Sub español)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=C2vYFjVj1Jw" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Ms. Believer – Twenty One Pilots</strong>
+              <span>twenty one pilots - Oh, Ms. Believer (español)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=kjRZ-VkV9sE" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Te Amo y Más – El Libro de la Vida</strong>
+              <span>El Libro De La Vida - Te Amo Y Más (By: Diego Luna) (Letra)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=p_1Osm5xE5Y" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Amor, Amor de Mis Amores – Natalia Lafourcade</strong>
+              <span>Natalia Lafourcade - Amor, Amor de Mis Amores (Cover Audio con Letra)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=otP2HT5m9GI" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Glue Song – beabadoobee</strong>
+              <span>beabadoobee - Glue Song (Español - Lyrics) || Video Oficial</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=ZxcBXUBAAJY" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Conversations in the Dark – John Legend</strong>
+              <span>John Legend - Conversations In The Dark [Traducida al Español]</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=grLG7xaVpmc" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>her – JVKE</strong>
+              <span>JVKE - her (Sub. Español + Lyrics)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=jasZiaZ5flk" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Sweet – Cigarettes After Sex</strong>
+              <span>Cigarettes After Sex - Sweet (Sub. Español + Lyrics)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=PdMDEP2aVZE" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>San Lucas – Kevin Kaarl</strong>
+              <span>Kevin Kaarl-San Lucas (letra)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=RCpg9ZEzFts" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Locos – León Larregui</strong>
+              <span>León Larregui - Locos (LETRA)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=difAEKi9wjw" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>Iris – Goo Goo Dolls</strong>
+              <span>Goo Goo Dolls - Iris (Español + Lyrics) // Video Oficial</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=139ZqczxiHs" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+          <li class="song-link-item">
+            <div class="song-meta">
+              <strong>The First Time – Damiano David</strong>
+              <span>Damiano David - The First Time (Sub. Español + Lyrics)</span>
+            </div>
+            <a href="http://www.youtube.com/watch?v=CIuyuK349Lw" target="_blank" rel="noopener">Escuchar</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Nuestros vales de amor -->
+    <section class="coupons-card">
+      <h2 class="counter-heading" style="font-style: italic; color: var(--rose-dark);">Nuestros vales de amor</h2>
+      <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">
+        Canjéalo cuando quieras. Pero solo se puede usar una vez
+      </p>
+      <div class="coupon-row">
+        <div class="coupon-meta">
+          <small>VALE</small>
+          <strong>Vale por una cena o antojo favorito</strong>
+        </div>
+        <button class="redeem-btn" onclick="redeem(this)">CANJEAR</button>
+      </div>
+      <div class="coupon-row">
+        <div class="coupon-meta">
+          <small>VALE</small>
+          <strong>Vale por un maratón de películas</strong>
+        </div>
+        <button class="redeem-btn" onclick="redeem(this)">CANJEAR</button>
+      </div>
+      <div class="coupon-row">
+        <div class="coupon-meta">
+          <small>VALE</small>
+          <strong>Vale por un deseo (casi) cualquiera</strong>
+        </div>
+        <button class="redeem-btn" onclick="redeem(this)">CANJEAR</button>
+      </div>
+    </section>
+
+    <!-- Pregunta final -->
+    <section class="question-card">
+      <div class="question-kicker">TENGO ALGO QUE PREGUNTARTE</div>
+      <div class="question-heart">♥</div>
+      <h2 class="question-text">
+        ¿Quisieras pasar toda la vida a mi lado? Sabiendo que habran dias mas dificiles que otros pero que aun asi te entregare todo de mi cada dia
+      </h2>
+      <div class="choice-row">
+        <button class="btn-yes" onclick="sayYes()">Sí</button>
+        <button class="btn-no" id="no-choice" onmouseover="dodgeNo()" onclick="dodgeNo()">No</button>
+      </div>
+      <p id="yes-msg" style="display:none; margin-top:14px; font-weight:600; color:var(--rose-dark);">
+        ¡Te amo con todo mi corazón, feliz cumpleaños mi amor! ❤️
+      </p>
+    </section>
+
+    <!-- img6 -->
+    <div class="photo-card">
+      <img src="img6.jpg" alt="img6">
+    </div>
+
+    <!-- Cierre -->
+    <section class="closing-card">
+      <p class="closing-quote">Selene,<br>por todo lo que somos.<br>Te amo.</p>
+      <div class="letter-sign">
+        <span class="con-amor">CON CARIÑO</span>
+        <span class="david-name">David</span>
+        <p style="font-size: 0.8rem; color: var(--rose-accent); margin-top: 10px;">♥ Para siempre ♥</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reproductor inferior conectado a home.mp3 -->
+  <div class="music-bar">
+    <div class="music-info">
+      <button class="music-toggle-btn" id="audio-btn" onclick="toggleAudio()">▶</button>
+      <div class="music-titles">
+        <strong>Home</strong>
+        <span id="audio-state">Listo (home.mp3)</span>
+      </div>
+    </div>
+    <span class="music-badge">LOOP ♪</span>
+  </div>
+
+  <script>
+    // Corazones de fondo
+    const layer = document.getElementById('hearts-layer');
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement('div');
+      el.className = 'bg-heart';
+      el.textContent = i % 2 === 0 ? '♥' : '♡';
+      el.style.left = (Math.random() * 96) + '%';
+      el.style.fontSize = (14 + Math.random() * 14) + 'px';
+      el.style.animationDuration = (8 + Math.random() * 7) + 's';
+      el.style.animationDelay = (Math.random() * 5) + 's';
+      layer.appendChild(el);
+    }
+
+    // Audio control con home.mp3
+    const bgMusic = document.getElementById('bg-music');
+    let playing = false;
+
+    function enterGift() {
+      document.getElementById('intro-screen').classList.add('fade-out');
+      playAudio();
+    }
+
+    function playAudio() {
+      bgMusic.play().then(() => {
+        playing = true;
+        document.getElementById('audio-btn').textContent = '❚❚';
+        document.getElementById('audio-state').textContent = 'Reproduciendo...';
+      }).catch(() => {
+        playing = false;
+        document.getElementById('audio-btn').textContent = '▶';
+        document.getElementById('audio-state').textContent = 'Toca play para iniciar';
+      });
+    }
+
+    function pauseAudio() {
+      bgMusic.pause();
+      playing = false;
+      document.getElementById('audio-btn').textContent = '▶';
+      document.getElementById('audio-state').textContent = 'Pausado';
+    }
+
+    function toggleAudio() {
+      if (!bgMusic.paused) pauseAudio();
+      else playAudio();
+    }
+
+    // Contador desde el 1 de septiembre
+    const startDate = new Date('2026-09-01T00:00:00');
+    function updateCounter() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - startDate);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalDays = Math.floor(totalSeconds / 86400);
+      const months = Math.floor(totalDays / 30);
+      const days = totalDays % 30;
+
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('months-days-text').textContent =
+        `${months} ${months === 1 ? 'mes' : 'meses'} y ${days} ${days === 1 ? 'día' : 'días'}`;
+
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('hms-text').textContent =
+        `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // Abrir / cerrar carta
+    function toggleLetter() {
+      const panel = document.getElementById('letter-panel');
+      const btn = document.getElementById('open-letter-btn');
+      const isOpen = panel.classList.toggle('visible');
+      btn.textContent = isOpen ? 'CERRAR' : 'ABRIR CARTA';
+    }
+
+    // Desplegar / ocultar playlist
+    function togglePlaylist() {
+      const panel = document.getElementById('playlist-panel');
+      const btn = document.getElementById('toggle-playlist-btn');
+      const isOpen = panel.classList.toggle('visible');
+      btn.textContent = isOpen ? 'OCULTAR PLAYLIST' : 'VER PLAYLIST';
+    }
+
+    // Canjear vales
+    function redeem(btn) {
+      if (btn.classList.contains('done')) return;
+      btn.classList.add('done');
+      btn.textContent = 'CANJEADO ❤️';
+    }
+
+    // Pregunta final
+    function dodgeNo() {
+      const noBtn = document.getElementById('no-choice');
+      const x = (Math.random() - 0.5) * 140;
+      const y = (Math.random() - 0.5) * 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function sayYes() {
+      document.getElementById('yes-msg').style.display = 'block';
+      document.getElementById('no-choice').style.display = 'none';
+      for (let i = 0; i < 24; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'burst-heart';
+        heart.textContent = i % 2 === 0 ? '❤️' : '💖';
+        heart.style.left = (Math.random() * 94) + '%';
+        heart.style.fontSize = (18 + Math.random() * 14) + 'px';
+        heart.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3200);
+      }
+    }
+  </script>
+</body>
+</html>
